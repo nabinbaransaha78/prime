@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover-border: hsl(var(--popover-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-border: var(--primary-border);
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-secondary-border: var(--secondary-border);
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-muted-border: var(--muted-border);
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-accent-border: var(--accent-border);
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-destructive-border: var(--destructive-border);
+
+  --font-sans: var(--app-font-sans);
+  --font-serif: var(--app-font-serif);
+  
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  /* White & Blue Theme */
+  --background: 210 40% 98%;
+  --foreground: 222 47% 11%;
+  
+  --border: 213 27% 84%;
+  --input: 213 27% 84%;
+  --ring: 221 83% 35%;
+  
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --card-border: 213 27% 88%;
+  
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 47% 11%;
+  --popover-border: 213 27% 88%;
+  
+  /* Deep Navy Blue */
+  --primary: 221 83% 25%;
+  --primary-foreground: 0 0% 100%;
+  --primary-border: hsl(221 83% 20%);
+  
+  --secondary: 213 40% 92%;
+  --secondary-foreground: 222 47% 11%;
+  --secondary-border: hsl(213 40% 85%);
+  
+  --muted: 210 40% 94%;
+  --muted-foreground: 215 16% 47%;
+  --muted-border: hsl(210 40% 88%);
+  
+  --accent: 213 60% 88%;
+  --accent-foreground: 221 83% 25%;
+  --accent-border: hsl(213 60% 80%);
+  
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+  --destructive-border: hsl(0 84% 50%);
+
+  --sidebar: 0 0% 100%;
+  --sidebar-foreground: 222 47% 11%;
+  --sidebar-border: 213 27% 88%;
+  --sidebar-primary: 221 83% 25%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 213 40% 92%;
+  --sidebar-accent-foreground: 222 47% 11%;
+  --sidebar-ring: 221 83% 35%;
+
+  --chart-1: 221 83% 35%;
+  --chart-2: 46 65% 52%;
+  --chart-3: 180 40% 50%;
+  --chart-4: 280 50% 60%;
+  --chart-5: 340 50% 60%;
+
+  --app-font-sans: 'Outfit', sans-serif;
+  --app-font-serif: 'Playfair Display', serif;
+  --radius: 0.75rem;
+
+  --opaque-button-border-intensity: -8;
+  --button-outline: rgba(0, 0, 0, 0.08);
+  --badge-outline: rgba(0, 0, 0, 0.05);
+  --elevate-1: rgba(255, 255, 255, 0.7);
+  --elevate-2: rgba(255, 255, 255, 0.9);
+}
+
+.dark {
+  --background: 222 47% 11%;
+  --foreground: 210 40% 98%;
+  --border: 217 32% 20%;
+  --input: 217 32% 20%;
+  --ring: 221 83% 55%;
+  --card: 222 47% 13%;
+  --card-foreground: 210 40% 98%;
+  --card-border: 217 32% 20%;
+  --popover: 222 47% 11%;
+  --popover-foreground: 210 40% 98%;
+  --popover-border: 217 32% 20%;
+  --primary: 221 83% 55%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 217 32% 20%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 217 32% 16%;
+  --muted-foreground: 215 20% 65%;
+  --accent: 217 32% 20%;
+  --accent-foreground: 210 40% 98%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+  --opaque-button-border-intensity: 9;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-white/70 border border-white/80 backdrop-blur-xl shadow-xl;
+  }
+  .glass-card-blue {
+    @apply bg-white/60 border border-blue-200/60 backdrop-blur-xl shadow-lg;
+  }
+  .navy-gradient-text {
+    @apply bg-gradient-to-br from-[#0a2463] via-[#1a3a8f] to-[#2563eb] bg-clip-text text-transparent;
+  }
+  .gold-gradient-text {
+    @apply bg-gradient-to-br from-[#b8860b] via-[#d4af37] to-[#c9a84c] bg-clip-text text-transparent;
+  }
+  .blue-blob {
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  }
+}
+
+@keyframes morph1 {
+  0%, 100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+  25%       { border-radius: 58% 42% 75% 25% / 76% 46% 54% 24%; }
+  50%       { border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%; }
+  75%       { border-radius: 33% 67% 58% 42% / 63% 68% 32% 37%; }
+}
+@keyframes morph2 {
+  0%, 100% { border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%; }
+  33%       { border-radius: 42% 58% 62% 38% / 43% 55% 45% 57%; }
+  66%       { border-radius: 60% 40% 48% 52% / 36% 64% 36% 64%; }
+}
+@keyframes float1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(30px, -50px) scale(1.05); }
+  66%       { transform: translate(-20px, 30px) scale(0.97); }
+}
+@keyframes float2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%       { transform: translate(-40px, 40px) scale(1.08); }
+}
+@keyframes float3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  40%       { transform: translate(50px, 20px) scale(0.95); }
+  80%       { transform: translate(-30px, -40px) scale(1.04); }
+}
+@keyframes wave-move {
+  0%   { d: path("M0,160 C200,220 400,100 600,160 C800,220 1000,100 1200,160 L1200,400 L0,400 Z"); }
+  50%  { d: path("M0,180 C200,120 400,240 600,180 C800,120 1000,240 1200,180 L1200,400 L0,400 Z"); }
+  100% { d: path("M0,160 C200,220 400,100 600,160 C800,220 1000,100 1200,160 L1200,400 L0,400 Z"); }
+}
+
+.blob-1 { animation: morph1 10s ease-in-out infinite, float1 14s ease-in-out infinite; }
+.blob-2 { animation: morph2 13s ease-in-out infinite, float2 18s ease-in-out infinite; }
+.blob-3 { animation: morph1 11s ease-in-out infinite reverse, float3 16s ease-in-out infinite; }
